@@ -4,7 +4,7 @@
   "description": "",
   "main": "mockData.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "c8 ava",
     "start": "node server.js"
   },
   "keywords": [],
@@ -13,5 +13,11 @@
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "ava": "^5.3.1",
+    "c8": "^12.0.0",
+    "got": "^11.8.6",
+    "test-listen": "^1.1.0"
   }
 }

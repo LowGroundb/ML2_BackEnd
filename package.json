@@ -2,10 +2,10 @@
   "name": "ml2_backend",
   "version": "1.0.0",
   "description": "",
-  "main": "mockData.js",
+  "main": "server.js",
   "scripts": {
-    "test": "c8 ava",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "c8 --reporter=text --check-coverage --lines 80 ava"
   },
   "keywords": [],
   "author": "",

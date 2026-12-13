@@ -1,0 +1,39 @@
+name: Backend CI/CD
+
+on:
+  push:
+  pull_request:
+    branches:
+      - production
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Run AVA tests and verify >=80% line coverage
+        run: npm test
+
+      - name: Trigger Render backend deployment (production push only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/production'
+        env:
+          RENDER_BACKEND_DEPLOY_HOOK: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_BACKEND_DEPLOY_HOOK" ]; then
+            echo "::error::Set the RENDER_BACKEND_DEPLOY_HOOK secret to the backend Render deploy hook URL."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$RENDER_BACKEND_DEPLOY_HOOK"

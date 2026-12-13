@@ -2,11 +2,9 @@ name: Backend CI/CD
 
 on:
   push:
-    branches:
-      - main
   pull_request:
     branches:
-      - main
+      - production
 
 jobs:
   test-and-deploy:
@@ -31,4 +29,11 @@ jobs:
 
       - name: Trigger Render backend deployment (production push only)
         if: github.event_name == 'push' && github.ref == 'refs/heads/production'
-        run: curl -fsSL -X POST "${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}"
+        env:
+          RENDER_BACKEND_DEPLOY_HOOK: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_BACKEND_DEPLOY_HOOK" ]; then
+            echo "::error::Set the RENDER_BACKEND_DEPLOY_HOOK secret to the backend Render deploy hook URL."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$RENDER_BACKEND_DEPLOY_HOOK"

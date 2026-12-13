@@ -108,3 +108,22 @@ The server runs on `http://localhost:8080/api` and exposes the following routes:
 * `POST /api/users/:userId/meal` - Log a new meal
 
 * `POST /api/users/:userId/exercises` - Log a new exercise/activity
+
+## Backend tests and CI/CD
+
+Install dependencies and run the AVA integration tests with line coverage locally:
+
+```sh
+npm ci
+npm test
+```
+
+The test command checks for at least 80% line coverage, including source files
+that are not loaded by the tests. The GitHub Actions workflow runs on pushes to
+any branch and pull requests targeting `production`; it triggers the Render
+backend deployment only after tests pass on a push to `production`.
+
+In the backend GitHub repository, add an Actions secret named
+`RENDER_BACKEND_DEPLOY_HOOK` containing the deploy hook URL for the backend
+Render service. No GitHub Actions variable is currently required. Disable
+Auto-Deploy in the Render backend service so deployments are initiated by CI.

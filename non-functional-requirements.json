@@ -1,0 +1,74 @@
+[
+{
+"id": "R-74",
+"category": "Availability",
+"text": "The app must be available 24/7",
+"description": "The app should be accessible to all users continuously, targeting high uptime outside planned maintenance windows.",
+"type": "NonFunctional",
+"userPriority": "High",
+"systemPriority": "High",
+"measurableTarget": "99% uptime target in production; CI performance tests run against an ephemeral local backend instance on GitHub Actions runners (not Render free tier).",
+"verificationMethod": "Deployment health checks and CI pipeline execution",
+"k6Thresholds": null
+},
+{
+"id": "R-75",
+"category": "Performance / Responsiveness",
+"text": "The app must be fast and responsive",
+"description": "The experience of using the app must be quick, keeping interactions under 2 seconds per task so the user is not fatigued.",
+"type": "NonFunctional",
+"userPriority": "High",
+"systemPriority": "High",
+"measurableTarget": "HTTP API latency p(95) < 500ms, p(99) < 1500ms, and max end-to-end task budget < 2000ms under normal load and brief spikes.",
+"verificationMethod": "k6 Load Test and k6 Spike Test in CI",
+"k6Thresholds": {
+"http_req_duration": [
+"p(95)<500",
+"p(99)<1500"
+]
+}
+},
+{
+"id": "R-76",
+"category": "Security & Privacy",
+"text": "The app must provide security & privacy",
+"description": "The app handles sensitive private information and users must feel secure while using it.",
+"type": "NonFunctional",
+"userPriority": "High",
+"systemPriority": "High",
+"measurableTarget": "Encrypted transport (HTTPS in production), input validation on API endpoints, and no sensitive data exposed in logs or client bundles.",
+"verificationMethod": "Static analysis (Cyclopt), code review, and API validation checks",
+"k6Thresholds": null
+},
+{
+"id": "R-77",
+"category": "Scalability & Stability",
+"text": "The system must be scalable",
+"description": "The system should handle an immediate increase in concurrent users without collapsing or dropping requests excessively.",
+"type": "NonFunctional",
+"userPriority": "Medium",
+"systemPriority": "High",
+"measurableTarget": "Maintain error rate < 1% and check success rate > 99% during steady load and short traffic spikes calibrated below the GitHub Actions runner endurance limit.",
+"verificationMethod": "k6 Load Test and k6 Spike Test in CI",
+"k6Thresholds": {
+"http_req_failed": [
+"rate<0.01"
+],
+"checks": [
+"rate>0.99"
+]
+}
+},
+{
+"id": "R-78",
+"category": "Usability",
+"text": "The app should be friendly and easy to use",
+"description": "Even non-familiar users should be able to navigate and guide themselves through the app with ease.",
+"type": "NonFunctional",
+"userPriority": "High",
+"systemPriority": "Medium",
+"measurableTarget": "Clear navigation and error feedback across all 4 core screens, verified by end-to-end user flows (happy and unhappy paths).",
+"verificationMethod": "Frontend E2E acceptance tests and UX review",
+"k6Thresholds": null
+}
+]

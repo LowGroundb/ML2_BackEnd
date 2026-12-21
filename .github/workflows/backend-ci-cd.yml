@@ -2,6 +2,8 @@ name: Backend CI/CD
 
 on:
   push:
+    branches:
+      - production
   pull_request:
     branches:
       - production
@@ -27,8 +29,33 @@ jobs:
       - name: Run AVA tests and verify >=80% line coverage
         run: npm test
 
-      - name: Trigger Render backend deployment (production push only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/production'
+      - name: Install k6
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update && sudo apt-get install -y k6
+
+      - name: Run k6 Load and Spike tests against CI backend
+        run: |
+          PORT=8080 node server.js &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:8080/api/foods >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+
+          BASE_URL=http://127.0.0.1:8080 k6 run perf/foods-search.load.js
+          BASE_URL=http://127.0.0.1:8080 k6 run perf/foods-search.spike.js
+          BASE_URL=http://127.0.0.1:8080 k6 run perf/user-meals.load.js
+          BASE_URL=http://127.0.0.1:8080 k6 run perf/user-meals.spike.js
+
+      - name: Trigger Render backend deployment (main push only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           RENDER_BACKEND_DEPLOY_HOOK: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
         run: |

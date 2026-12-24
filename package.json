@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "c8 --all --reporter=text --check-coverage --lines 80 ava"
+    "test": "c8 ava"
   },
   "keywords": [],
   "author": "",

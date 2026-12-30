@@ -1,6 +1,8 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 
+/* global __ENV */
+
 const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:8080';
 const ROUTE = __ENV.ROUTE || 'foods-search'; // 'foods-search' | 'user-meals'
 const MAX_TARGET = Number(__ENV.MAX_TARGET || '10000');

@@ -2,6 +2,7 @@ import http from 'k6/http';
 import { sleep } from 'k6';
 import { BASE_URL, baseThresholds, assertJsonArrayResponse } from './common.js';
 
+/* global __ENV */
 const LOAD_VUS = Number(__ENV.LOAD_VUS || '200');
 
 export const options = {

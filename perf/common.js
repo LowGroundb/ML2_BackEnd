@@ -1,5 +1,6 @@
 import { check } from 'k6';
 
+/* global __ENV */
 export const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:8080';
 
 // Maps to R-75 (responsiveness) and R-77 (scalability / error budget)

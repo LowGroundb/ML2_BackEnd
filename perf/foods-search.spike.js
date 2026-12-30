@@ -3,6 +3,7 @@ import { sleep } from 'k6';
 import { BASE_URL, baseThresholds, assertJsonArrayResponse } from './common.js';
 
 // ~80% of the calibrated 1,000 VU breaking point
+/* global __ENV */
 const SPIKE_VUS = Number(__ENV.SPIKE_VUS || '800');
 const BASE_VUS = Math.max(10, Math.floor(SPIKE_VUS * 0.1));
 

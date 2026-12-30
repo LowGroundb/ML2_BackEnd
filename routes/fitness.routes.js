@@ -4,7 +4,7 @@ const router = express.Router();
 const { foods, meals, exercises } = require("../mockData.js");
 
 // Get all foods
-router.get('/foods', (req, res) => {
+router.get('/foods', (_, res) => {
     console.log("Retrieved all foods");
     res.json(foods);
 });
